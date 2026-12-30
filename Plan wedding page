@@ -1,0 +1,424 @@
+Giai đoạn 1: Xây dựng Core Wedding Invitation Platform trên máy cá nhân
+
+Mục tiêu: Hoàn thành hạ tầng nền tảng để sau này phát triển Frontend (FE) và Backend (BE) mà không phải thiết kế lại hệ thống.
+
+Chúng ta sẽ sử dụng Claude Code để triển khai từng bước, bạn chủ yếu thực hiện cấu hình tài khoản, kiểm tra kết quả và phê duyệt thay đổi.
+
+Thời gian dự kiến: 3–5 ngày, tùy kinh nghiệm và các vấn đề cấu hình.
+
+I. Công nghệ sử dụng
+Thành phần	Công nghệ
+Frontend	Next.js + TypeScript
+UI	Tailwind CSS
+Backend	Next.js App Router
+Database	Supabase PostgreSQL
+Authentication	Supabase Auth
+Storage	Supabase Storage
+Hosting	Vercel
+Source Control	GitHub
+AI Coding	Claude Code
+
+Kiến trúc: Modular Monolith.
+
+II. Checklist triển khai
+Bước	Công việc	Kết quả
+1	Chuẩn bị môi trường	Node.js, Git, VS Code, Claude Code
+2	Tạo Next.js project	Website chạy localhost
+3	Import Core Architecture v1.1	Claude hiểu kiến trúc
+4	Khởi tạo GitHub	Source được quản lý
+5	Tạo Supabase project	Có Database/Auth/Storage
+6	Kết nối Next.js với Supabase	Frontend ↔ Backend
+7	Tạo Database Core	Schema và RLS hoạt động
+8	Triển khai Authentication	Đăng ký, đăng nhập
+9	Cấu hình Storage	Upload ảnh an toàn
+10	Deploy Vercel	Website chạy online
+11	Kiểm thử Core	Xác nhận hạ tầng hoàn chỉnh
+III. Hướng dẫn thực hiện từng bước
+BƯỚC 1: Chuẩn bị môi trường
+
+Cài đặt trên máy cá nhân:
+
+Node.js
+https://git-scm.com/
+https://code.visualstudio.com/
+Claude Code
+
+Kiểm tra:
+
+node -v
+npm -v
+git --version
+claude --version
+
+Hoàn thành khi: Các lệnh trả về phiên bản hợp lệ.
+
+BƯỚC 2: Khởi tạo Next.js Project
+
+Mở Terminal:
+
+npx create-next-app@latest wedding-platform
+
+Chọn:
+
+TypeScript: Yes
+ESLint: Yes
+Tailwind CSS: Yes
+src directory: Yes
+App Router: Yes
+Import alias: @/*
+
+Sau đó:
+
+cd wedding-platform
+npm run dev
+
+Truy cập:
+
+http://localhost:3000
+
+Hoàn thành khi: Trang Next.js hiển thị thành công.
+
+BƯỚC 3: Đưa Core Architecture v1.1 vào project
+
+Tải tài liệu:
+
+📦 sandbox://mnt/data/Wedding_Invitation_Core_Architecture_v1.1_P0.zip
+
+Giải nén và copy thư mục docs vào project.
+
+Cấu trúc:
+
+wedding-platform/
+├── docs/
+│   ├── 00-README.md
+│   ├── ...
+│   └── 17-p0-acceptance-tests.md
+├── src/
+├── public/
+├── package.json
+└── CLAUDE.md
+
+Tạo CLAUDE.md bằng cách copy nội dung:
+
+docs/09-claude-code.md
+
+Prompt 1: Đọc kiến trúc
+
+Mở Claude Code:
+
+claude
+
+Nhập:
+
+Read CLAUDE.md and all Markdown files
+inside the docs/ directory.
+ 
+This project is Wedding Invitation Platform.
+ 
+Tasks:
+1. Understand Core Architecture v1.1.
+2. Summarize the architecture.
+3. Identify implementation checkpoints C0-C6.
+4. Identify dependencies between modules.
+5. Identify unresolved architectural decisions.
+6. Check the existing project structure.
+ 
+Important:
+- Do not modify any files.
+- Do not install packages.
+- Do not implement features.
+ 
+Report your findings first.
+
+Hoàn thành khi: Claude Code hiểu kiến trúc và chưa thay đổi source.
+
+BƯỚC 4: Thiết lập GitHub
+
+Tạo repository private:
+
+wedding-platform
+
+Trong Terminal:
+
+git status
+
+Nếu project chưa có Git:
+
+git init
+
+Sau đó:
+
+git add .
+git commit -m "chore: initialize wedding platform core"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/wedding-platform.git
+git push -u origin main
+
+Thay YOUR_USERNAME bằng GitHub username của bạn.
+
+Trước khi commit, kiểm tra .gitignore để chắc chắn .env.local không bị đưa lên GitHub.
+
+Hoàn thành khi: Repository chứa project và tài liệu v1.1.
+
+BƯỚC 5: Tạo Supabase Project
+
+Truy cập:
+
+https://supabase.com/dashboard
+
+Tạo project:
+
+Project name: wedding-platform-dev
+Region: Singapore (nếu khả dụng)
+
+Lấy:
+
+Project URL.
+Publishable Key.
+
+Tạo file .env.local:
+
+NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+Prompt 2: Kết nối Supabase
+Implement Core Checkpoint C2:
+Supabase Integration Foundation.
+ 
+Follow Core Architecture v1.1.
+ 
+Tasks:
+1. Install official Supabase packages.
+2. Configure browser and server clients.
+3. Implement current Supabase SSR authentication setup.
+4. Validate environment variables.
+5. Create a safe /api/health endpoint.
+6. Prepare database migration structure.
+ 
+Requirements:
+- Use current official Next.js and Supabase APIs.
+- Do not expose secret keys.
+- Do not implement business features.
+- Do not modify unrelated files.
+ 
+First explain the implementation plan.
+Wait for approval before coding.
+ 
+After implementation:
+- Run lint.
+- Run typecheck.
+- Run build.
+
+Hoàn thành khi: Ứng dụng kết nối Supabase và build thành công.
+
+BƯỚC 6: Triển khai Database Core
+
+Sử dụng tài liệu:
+
+03-database-design.md
+12-p0-database-migrations.md
+14-p0-authorization-rls.md
+Prompt 3: Database
+Implement the Core Database Foundation.
+ 
+Read:
+- docs/03-database-design.md
+- docs/12-p0-database-migrations.md
+- docs/14-p0-authorization-rls.md
+ 
+Tasks:
+1. Review the proposed SQL schema.
+2. Identify inconsistencies and security risks.
+3. Create versioned Supabase migrations.
+4. Implement required constraints and indexes.
+5. Enable Row Level Security.
+6. Implement ownership-based policies.
+7. Create migration validation tests.
+ 
+Important:
+- Work on development database only.
+- Do not modify production.
+- Do not disable RLS.
+- Do not allow users to modify
+  publication status directly.
+- Do not execute destructive migrations
+  without approval.
+ 
+First provide a plan and SQL review.
+Wait for approval.
+
+Hoàn thành khi: Database migrations chạy thành công và RLS được kiểm thử.
+
+BƯỚC 7: Authentication Core
+Prompt 4: Authentication
+Implement Core Authentication.
+ 
+Read:
+- docs/04-auth-and-security.md
+- docs/13-p0-auth-lifecycle.md
+- docs/14-p0-authorization-rls.md
+ 
+Tasks:
+1. Implement email/password registration.
+2. Implement login and logout.
+3. Implement session management.
+4. Implement protected dashboard.
+5. Implement password recovery.
+6. Handle authentication errors.
+7. Create authentication tests.
+ 
+Security:
+- Use Supabase Auth.
+- Use current SSR patterns.
+- Verify identity on the server.
+- Never trust client-side authorization.
+- Enforce Row Level Security.
+ 
+Do not implement wedding business features.
+ 
+First explain the implementation plan.
+Wait for approval.
+
+Hoàn thành khi:
+
+Đăng ký được tài khoản.
+Đăng nhập thành công.
+Dashboard được bảo vệ.
+Đăng xuất hoạt động.
+Không truy cập được dữ liệu của tài khoản khác.
+BƯỚC 8: Storage Core
+Prompt 5: Storage
+Implement Core Storage Foundation.
+ 
+Read:
+- docs/05-storage.md
+- docs/16-p0-storage-security.md
+ 
+Tasks:
+1. Create private wedding-media bucket.
+2. Design secure object paths.
+3. Implement authenticated uploads.
+4. Validate image type and size.
+5. Implement ownership-based policies.
+6. Implement secure image access.
+7. Create storage security tests.
+ 
+Requirements:
+- Private bucket by default.
+- No anonymous access to original images.
+- No cross-user file access.
+- No unrestricted file uploads.
+ 
+First review the storage design.
+Wait for approval.
+
+Hoàn thành khi: Người dùng chỉ có thể upload và truy cập ảnh được phép.
+
+BƯỚC 9: Deploy Vercel
+
+Truy cập:
+
+https://vercel.com
+
+Đăng nhập bằng GitHub cá nhân.
+
+Thực hiện:
+
+Import repository wedding-platform.
+Chọn Next.js.
+Cấu hình environment variables.
+Deploy.
+Prompt 6: Production Preparation
+Prepare the application for Vercel deployment.
+ 
+Read:
+- docs/06-environments-deployment.md
+- docs/15-p0-environment-secrets.md
+- docs/17-p0-acceptance-tests.md
+ 
+Tasks:
+1. Review environment configuration.
+2. Verify production build.
+3. Review deployment security.
+4. Prepare CI checks.
+5. Create deployment checklist.
+6. Identify missing production requirements.
+ 
+Do not deploy automatically.
+Do not access production credentials.
+ 
+Report all findings first.
+
+Hoàn thành khi: Website hoạt động trên Vercel và môi trường được cấu hình đúng.
+
+IV. Prompt cuối cùng: Review toàn bộ Core
+
+Sau khi hoàn thành các bước trên, chạy:
+
+Act as a Senior Software Architect
+and Security Reviewer.
+ 
+Review the complete Core Architecture v1.1
+implementation.
+ 
+Read all project documentation.
+ 
+Verify:
+1. Project architecture.
+2. Database schema and migrations.
+3. Authentication lifecycle.
+4. Authorization and RLS.
+5. Storage security.
+6. Environment configuration.
+7. API security.
+8. CI/CD.
+9. Deployment readiness.
+10. Acceptance tests C0-C6.
+ 
+Classify findings:
+- Critical
+- High
+- Medium
+- Low
+ 
+For each finding:
+- Explain the problem.
+- Identify affected files.
+- Explain the impact.
+- Propose a solution.
+ 
+Do not modify code.
+ 
+Provide a final Core Readiness Report.
+V. Kết quả cuối cùng của giai đoạn 1
+
+Sau khi hoàn thành, bạn sẽ có:
+
+✅ Một Next.js project chuẩn kiến trúc.
+✅ Source code trên GitHub cá nhân.
+✅ Database PostgreSQL.
+✅ Authentication và Authorization.
+✅ Storage cho ảnh cưới.
+✅ Hệ thống RLS bảo vệ dữ liệu.
+✅ Website chạy trên Vercel.
+✅ Bộ tài liệu Core Architecture v1.1.
+✅ Claude Code có thể tiếp tục phát triển dựa trên kiến trúc này.
+
+Những gì chưa cần làm
+Landing page bán hàng.
+Template Gallery.
+Wedding Editor.
+Payment.
+RSVP.
+Admin Dashboard hoàn chỉnh.
+Animation.
+Lưu ý quan trọng
+
+Bạn nên hoàn thành từng bước và kiểm tra kết quả trước khi chuyển sang bước tiếp theo. Không nên đưa cả sáu prompt triển khai cho Claude Code cùng lúc.
+
+Thứ tự ưu tiên:
+
+Next.js → GitHub → Supabase → Database → Authentication → Storage → Vercel → Testing
+
+Sau khi hoàn thành giai đoạn 1, chúng ta mới chuyển sang giai đoạn 2: Phát triển Frontend và Backend theo từng module.
+
+Với kế hoạch phát triển trên máy công ty, hãy chỉ thực hiện phần đó khi được phép sử dụng tài khoản Claude doanh nghiệp cho dự án cá nhân và có phương thức chuyển mã nguồn được phê duyệt.
